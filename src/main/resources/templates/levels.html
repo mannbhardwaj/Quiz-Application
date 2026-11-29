@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Quiz Level</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+        }
+        .levels {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        a {
+            text-decoration: none;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            min-width: 110px;
+        }
+        .easy { background: #16a34a; }
+        .medium { background: #d97706; }
+        .hard { background: #dc2626; }
+        a:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Select Quiz Level</h1>
+        <p>Choose your difficulty level to start the quiz.</p>
+
+        <div class="levels">
+            <a class="easy" href="/quiz?level=EASY">Easy</a>
+            <a class="medium" href="/quiz?level=MEDIUM">Medium</a>
+            <a class="hard" href="/quiz?level=HARD">Hard</a>
+        </div>
+
+        <p style="margin-top:40px;">
+            <a href="/" style="background:#475569;">Back Home</a>
+        </p>
+    </div>
+</body>
+</html>

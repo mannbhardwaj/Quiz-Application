@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .result-box {
+            background: white;
+            padding: 45px 30px;
+            width: 400px;
+            max-width: 100%;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #243b55;
+            margin-bottom: 20px;
+        }
+
+        .level {
+            color: #555;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 45px;
+            font-weight: bold;
+            color: #16a085;
+            margin: 25px 0;
+        }
+
+        .message {
+            color: #555;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #243b55;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            margin: 5px;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .home {
+            background: #16a085;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-box">
+
+    <h1>Quiz Completed!</h1>
+
+    <p class="level">
+        Selected Level:
+        <strong th:text="${level}">EASY</strong>
+    </p>
+
+    <p>Your Score</p>
+
+    <div class="score">
+        <span th:text="${score}">0</span> /
+        <span th:text="${total}">5</span>
+    </div>
+
+    <p class="message"
+       th:if="${score == total}">
+        Excellent! Perfect Score!
+    </p>
+
+    <p class="message"
+       th:if="${score < total and score >= 3}">
+        Good Job! Keep Practicing!
+    </p>
+
+    <p class="message"
+       th:if="${score < 3}">
+        Keep Learning and Try Again!
+    </p>
+
+    <a href="/levels" class="btn">Play Again</a>
+
+    <a href="/" class="btn home">Home</a>
+
+</div>
+
+</body>
+</html>
